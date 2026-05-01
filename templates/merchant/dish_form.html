@@ -1,0 +1,105 @@
+{% extends "layout.html" %}
+
+{% block title %}{{ title }} - 轻量外卖{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h2><i class="bi bi-{{ 'plus-circle' if title == '添加菜品' else 'pencil' }}"></i> {{ title }}</h2>
+    <a href="{{ url_for('merchant_dashboard') }}" class="btn btn-outline-primary">
+        <i class="bi bi-arrow-left"></i> 返回菜品列表
+    </a>
+</div>
+
+<div class="row justify-content-center">
+    <div class="col-lg-8">
+        <div class="card shadow-sm">
+            <div class="card-body p-4">
+                <form method="POST" action="">
+                    {{ form.hidden_tag() }}
+                    
+                    <div class="mb-3">
+                        <label for="{{ form.name.id }}" class="form-label">
+                            <i class="bi bi-tag"></i> 菜品名称 <span class="text-danger">*</span>
+                        </label>
+                        {{ form.name(class="form-control" + (" is-invalid" if form.name.errors else ""),
+                                     placeholder="请输入菜品名称",
+                                     id=form.name.id) }}
+                        <div class="form-text text-muted">
+                            <i class="bi bi-info-circle"></i> 最多100个字符
+                        </div>
+                        {% if form.name.errors %}
+                            <div class="form-text error">
+                                {% for error in form.name.errors %}
+                                    {{ error }}
+                                {% endfor %}
+                            </div>
+                        {% endif %}
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label for="{{ form.price.id }}" class="form-label">
+                            <i class="bi bi-currency-yen"></i> 价格 (元) <span class="text-danger">*</span>
+                        </label>
+                        {{ form.price(class="form-control" + (" is-invalid" if form.price.errors else ""),
+                                      placeholder="请输入价格（如：25.50）",
+                                      id=form.price.id,
+                                      step="0.01",
+                                      min="0.01") }}
+                        <div class="form-text text-muted">
+                            <i class="bi bi-info-circle"></i> 支持2位小数，范围：0.01-99999.99
+                        </div>
+                        {% if form.price.errors %}
+                            <div class="form-text error">
+                                {% for error in form.price.errors %}
+                                    {{ error }}
+                                {% endfor %}
+                            </div>
+                        {% endif %}
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label for="{{ form.description.id }}" class="form-label">
+                            <i class="bi bi-file-text"></i> 菜品描述
+                        </label>
+                        {{ form.description(class="form-control" + (" is-invalid" if form.description.errors else ""),
+                                           rows="3",
+                                           placeholder="请输入菜品描述（可选）",
+                                           id=form.description.id) }}
+                        <div class="form-text text-muted">
+                            <i class="bi bi-info-circle"></i> 最多500个字符
+                        </div>
+                        {% if form.description.errors %}
+                            <div class="form-text error">
+                                {% for error in form.description.errors %}
+                                    {{ error }}
+                                {% endfor %}
+                            </div>
+                        {% endif %}
+                    </div>
+                    
+                    <div class="mb-4">
+                        <div class="form-check">
+                            {{ form.is_available(class="form-check-input", id=form.is_available.id) }}
+                            <label class="form-check-label" for="{{ form.is_available.id }}">
+                                <i class="bi bi-check-circle"></i> 上架中（勾选后用户可见）
+                            </label>
+                        </div>
+                    </div>
+                    
+                    <div class="d-grid gap-2 d-md-flex justify-content-md-end">
+                        <button type="button" class="btn btn-outline-secondary"
+                                onclick="showConfirm('确认取消', '确定要取消吗？未保存的更改将丢失。',
+                                    function() { window.location.href = '{{ url_for('merchant_dashboard') }}'; })">
+                            <i class="bi bi-x-circle"></i> 取消
+                        </button>
+                        <button type="submit" class="btn btn-primary">
+                            <i class="bi bi-check-circle"></i> 
+                            {% if dish %}保存修改{% else %}添加菜品{% endif %}
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

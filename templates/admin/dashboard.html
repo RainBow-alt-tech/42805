@@ -1,0 +1,176 @@
+{% extends "layout.html" %}
+
+{% block title %}数据统计 - 轻量外卖{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h2><i class="bi bi-speedometer2"></i> 数据统计</h2>
+</div>
+
+<div class="row row-cols-1 row-cols-md-2 row-cols-lg-4 g-4 mb-4">
+    <div class="col">
+        <div class="card shadow-sm border-primary">
+            <div class="card-body">
+                <div class="d-flex align-items-center">
+                    <div class="flex-shrink-0">
+                        <i class="bi bi-people-fill text-primary" style="font-size: 2.5rem;"></i>
+                    </div>
+                    <div class="flex-grow-1 ms-3">
+                        <h6 class="text-muted mb-1">注册用户</h6>
+                        <h3 class="mb-0">{{ total_users }}</h3>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col">
+        <div class="card shadow-sm border-success">
+            <div class="card-body">
+                <div class="d-flex align-items-center">
+                    <div class="flex-shrink-0">
+                        <i class="bi bi-shop text-success" style="font-size: 2.5rem;"></i>
+                    </div>
+                    <div class="flex-grow-1 ms-3">
+                        <h6 class="text-muted mb-1">入驻商家</h6>
+                        <h3 class="mb-0">{{ total_merchants }}</h3>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col">
+        <div class="card shadow-sm border-info">
+            <div class="card-body">
+                <div class="d-flex align-items-center">
+                    <div class="flex-shrink-0">
+                        <i class="bi bi-receipt text-info" style="font-size: 2.5rem;"></i>
+                    </div>
+                    <div class="flex-grow-1 ms-3">
+                        <h6 class="text-muted mb-1">总订单数</h6>
+                        <h3 class="mb-0">{{ total_orders }}</h3>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col">
+        <div class="card shadow-sm border-warning">
+            <div class="card-body">
+                <div class="d-flex align-items-center">
+                    <div class="flex-shrink-0">
+                        <i class="bi bi-currency-yen text-warning" style="font-size: 2.5rem;"></i>
+                    </div>
+                    <div class="flex-grow-1 ms-3">
+                        <h6 class="text-muted mb-1">总营收</h6>
+                        <h3 class="mb-0">¥{{ "%.2f"|format(total_revenue) }}</h3>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row mb-4">
+    <div class="col-lg-6">
+        <div class="card shadow-sm">
+            <div class="card-header bg-light">
+                <h5 class="mb-0"><i class="bi bi-graph-up"></i> 订单状态统计</h5>
+            </div>
+            <div class="card-body">
+                <div class="row text-center">
+                    <div class="col-4">
+                        <div class="border rounded p-3">
+                            <h4 class="text-warning mb-1">{{ pending_orders }}</h4>
+                            <small class="text-muted">待接单</small>
+                        </div>
+                    </div>
+                    <div class="col-4">
+                        <div class="border rounded p-3">
+                            <h4 class="text-primary mb-1">{{ delivering_orders }}</h4>
+                            <small class="text-muted">配送中</small>
+                        </div>
+                    </div>
+                    <div class="col-4">
+                        <div class="border rounded p-3">
+                            <h4 class="text-success mb-1">{{ completed_orders }}</h4>
+                            <small class="text-muted">已完成</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-lg-6">
+        <div class="card shadow-sm">
+            <div class="card-header bg-light">
+                <h5 class="mb-0"><i class="bi bi-download"></i> 数据导出</h5>
+            </div>
+            <div class="card-body">
+                <p class="text-muted mb-3">导出系统数据为Excel格式</p>
+                <div class="d-grid gap-2">
+                    <a href="{{ url_for('export_data', type='orders') }}" class="btn btn-primary">
+                        <i class="bi bi-file-earmark-excel"></i> 导出订单数据
+                    </a>
+                    <a href="{{ url_for('export_data', type='users') }}" class="btn btn-outline-primary">
+                        <i class="bi bi-file-earmark-excel"></i> 导出用户数据
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="card shadow-sm">
+    <div class="card-header bg-light d-flex justify-content-between align-items-center">
+        <h5 class="mb-0"><i class="bi bi-clock-history"></i> 最近订单</h5>
+        <a href="{{ url_for('admin_orders') }}" class="btn btn-sm btn-outline-primary">
+            查看全部 <i class="bi bi-arrow-right"></i>
+        </a>
+    </div>
+    <div class="card-body p-0">
+        {% if recent_orders %}
+            <div class="table-responsive">
+                <table class="table table-hover mb-0">
+                    <thead class="table-light">
+                        <tr>
+                            <th>订单号</th>
+                            <th>用户</th>
+                            <th>商家</th>
+                            <th>金额</th>
+                            <th>状态</th>
+                            <th>时间</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for order in recent_orders %}
+                            <tr>
+                                <td><code>{{ order.order_number }}</code></td>
+                                <td>{{ order.customer.username }}</td>
+                                <td>{{ order.merchant.username }}</td>
+                                <td class="text-success fw-bold">¥{{ "%.2f"|format(order.total_amount) }}</td>
+                                <td>
+                                    {% if order.status == 'pending' %}
+                                        <span class="badge bg-warning">待接单</span>
+                                    {% elif order.status == 'accepted' %}
+                                        <span class="badge bg-info">已接单</span>
+                                    {% elif order.status == 'delivering' %}
+                                        <span class="badge bg-primary">配送中</span>
+                                    {% elif order.status == 'completed' %}
+                                        <span class="badge bg-success">已完成</span>
+                                    {% endif %}
+                                </td>
+                                <td>{{ order.created_at.strftime('%Y-%m-%d %H:%M') }}</td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        {% else %}
+            <div class="text-center py-5">
+                <i class="bi bi-receipt-cutoff text-muted" style="font-size: 3rem;"></i>
+                <p class="text-muted mt-2 mb-0">暂无订单数据</p>
+            </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}
