@@ -35,11 +35,13 @@
                                 </td>
                                 <td>¥{{ "%.2f"|format(item.price) }}</td>
                                 <td>
-                                    <form method="POST" action="{{ url_for('update_cart', dish_id=item.id) }}" class="d-flex align-items-center">
-                                        <div class="input-group input-group-sm" style="width: 120px;">
-                                            <input type="number" name="quantity" value="{{ item.quantity }}" min="1" 
-                                                   class="form-control">
-                                            <button type="submit" class="btn btn-outline-primary">
+                                    <form method="POST" action="{{ url_for('update_cart', dish_id=item.id) }}" 
+                                          class="d-flex align-items-center">
+                                        {{ form.hidden_tag() }}
+                                        <div class="input-group input-group-sm" style="width: 140px;">
+                                            <input type="number" name="quantity" value="{{ item.quantity }}" 
+                                                   min="1" max="99" class="form-control">
+                                            <button type="submit" class="btn btn-outline-primary" title="更新数量">
                                                 <i class="bi bi-check"></i>
                                             </button>
                                         </div>
@@ -49,11 +51,15 @@
                                     ¥{{ "%.2f"|format(item.price * item.quantity) }}
                                 </td>
                                 <td>
-                                    <a href="{{ url_for('remove_from_cart', dish_id=item.id) }}" 
-                                       class="btn btn-sm btn-outline-danger"
-                                       onclick="return confirm('确定要移除该商品吗？')">
+                                    <form method="POST" action="{{ url_for('remove_from_cart', dish_id=item.id) }}" 
+                                          id="removeForm{{ item.id }}" style="display: inline;">
+                                        {{ form.hidden_tag() }}
+                                    </form>
+                                    <button type="button" class="btn btn-sm btn-outline-danger"
+                                            onclick="showConfirm('确认移除', '确定要移除 "{{ item.name }}" 吗？', 
+                                                function() { document.getElementById('removeForm{{ item.id }}').submit(); })">
                                         <i class="bi bi-trash"></i> 移除
-                                    </a>
+                                    </button>
                                 </td>
                             </tr>
                         {% endfor %}

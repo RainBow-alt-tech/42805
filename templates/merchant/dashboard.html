@@ -42,15 +42,26 @@
                                 </td>
                                 <td>{{ dish.created_at.strftime('%Y-%m-%d %H:%M') }}</td>
                                 <td>
-                                    <a href="{{ url_for('edit_dish', dish_id=dish.id) }}" 
-                                       class="btn btn-sm btn-outline-primary">
-                                        <i class="bi bi-pencil"></i> 编辑
-                                    </a>
-                                    <a href="{{ url_for('toggle_dish', dish_id=dish.id) }}" 
-                                       class="btn btn-sm {% if dish.is_available %}btn-outline-warning{% else %}btn-outline-success{% endif %}">
-                                        <i class="bi bi-power"></i> 
-                                        {% if dish.is_available %}下架{% else %}上架{% endif %}
-                                    </a>
+                                    <div class="btn-group btn-group-sm" role="group">
+                                        <a href="{{ url_for('edit_dish', dish_id=dish.id) }}" 
+                                           class="btn btn-outline-primary">
+                                            <i class="bi bi-pencil"></i> 编辑
+                                        </a>
+                                        <form method="POST" action="{{ url_for('toggle_dish', dish_id=dish.id) }}" 
+                                              id="toggleForm{{ dish.id }}" style="display: inline;">
+                                            {{ form.hidden_tag() if form is defined else '' }}
+                                        </form>
+                                        <button type="button" 
+                                                class="btn {% if dish.is_available %}btn-outline-warning{% else %}btn-outline-success{% endif %}"
+                                                onclick="showConfirm(
+                                                    '确认操作', 
+                                                    '确定要{{ '下架' if dish.is_available else '上架' }}菜品 \"{{ dish.name }}\" 吗？',
+                                                    function() { document.getElementById('toggleForm{{ dish.id }}').submit(); }
+                                                )">
+                                            <i class="bi bi-power"></i> 
+                                            {% if dish.is_available %}下架{% else %}上架{% endif %}
+                                        </button>
+                                    </div>
                                 </td>
                             </tr>
                         {% endfor %}

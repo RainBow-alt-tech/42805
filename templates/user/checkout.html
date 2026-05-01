@@ -10,89 +10,126 @@
     </a>
 </div>
 
-<div class="row">
-    <div class="col-lg-8">
-        <div class="card shadow-sm mb-4">
-            <div class="card-header bg-light">
-                <h5 class="mb-0"><i class="bi bi-geo-alt"></i> 配送信息</h5>
-            </div>
-            <div class="card-body">
-                <form method="POST" action="{{ url_for('checkout') }}">
+<form method="POST" action="{{ url_for('checkout') }}">
+    {{ form.hidden_tag() }}
+    
+    <div class="row">
+        <div class="col-lg-8">
+            <div class="card shadow-sm mb-4">
+                <div class="card-header bg-light">
+                    <h5 class="mb-0"><i class="bi bi-geo-alt"></i> 配送信息</h5>
+                </div>
+                <div class="card-body">
                     <div class="mb-3">
                         <label for="delivery_address" class="form-label">收货地址</label>
-                        <textarea class="form-control" id="delivery_address" name="delivery_address" 
-                                  rows="2" placeholder="请输入详细收货地址" required></textarea>
+                        {{ form.delivery_address(class="form-control" + (" is-invalid" if form.delivery_address.errors else ""),
+                                                  rows="2", placeholder="请输入详细收货地址（至少5个字符）",
+                                                  id="delivery_address") }}
+                        <div class="form-text text-muted">
+                            <i class="bi bi-info-circle"></i> 请输入省市区街道门牌号等详细信息
+                        </div>
+                        {% if form.delivery_address.errors %}
+                            <div class="form-text error">
+                                {% for error in form.delivery_address.errors %}
+                                    {{ error }}
+                                {% endfor %}
+                            </div>
+                        {% endif %}
                     </div>
                     <div class="mb-3">
                         <label for="contact_phone" class="form-label">联系电话</label>
-                        <input type="tel" class="form-control" id="contact_phone" name="contact_phone" 
-                               placeholder="请输入联系电话" required>
+                        {{ form.contact_phone(class="form-control" + (" is-invalid" if form.contact_phone.errors else ""),
+                                              placeholder="请输入联系电话（如：13800138000）",
+                                              id="contact_phone") }}
+                        <div class="form-text text-muted">
+                            <i class="bi bi-info-circle"></i> 支持手机号或固话号码
+                        </div>
+                        {% if form.contact_phone.errors %}
+                            <div class="form-text error">
+                                {% for error in form.contact_phone.errors %}
+                                    {{ error }}
+                                {% endfor %}
+                            </div>
+                        {% endif %}
                     </div>
+                </div>
             </div>
-        </div>
 
-        <div class="card shadow-sm">
-            <div class="card-header bg-light">
-                <h5 class="mb-0"><i class="bi bi-basket"></i> 订单详情</h5>
-            </div>
-            <div class="card-body p-0">
-                <div class="table-responsive">
-                    <table class="table table-hover mb-0">
-                        <thead class="table-light">
-                            <tr>
-                                <th>菜品名称</th>
-                                <th>单价</th>
-                                <th>数量</th>
-                                <th>小计</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            {% for dish_id, item in cart.items() %}
+            <div class="card shadow-sm">
+                <div class="card-header bg-light">
+                    <h5 class="mb-0"><i class="bi bi-basket"></i> 订单详情</h5>
+                </div>
+                <div class="card-body p-0">
+                    <div class="table-responsive">
+                        <table class="table table-hover mb-0">
+                            <thead class="table-light">
                                 <tr>
-                                    <td><strong>{{ item.name }}</strong></td>
-                                    <td>¥{{ "%.2f"|format(item.price) }}</td>
-                                    <td>{{ item.quantity }}</td>
-                                    <td class="text-success">¥{{ "%.2f"|format(item.price * item.quantity) }}</td>
+                                    <th>菜品名称</th>
+                                    <th>单价</th>
+                                    <th>数量</th>
+                                    <th>小计</th>
                                 </tr>
-                            {% endfor %}
-                        </tbody>
-                    </table>
+                            </thead>
+                            <tbody>
+                                {% for dish_id, item in cart.items() %}
+                                    <tr>
+                                        <td><strong>{{ item.name }}</strong></td>
+                                        <td>¥{{ "%.2f"|format(item.price) }}</td>
+                                        <td>{{ item.quantity }}</td>
+                                        <td class="text-success">¥{{ "%.2f"|format(item.price * item.quantity) }}</td>
+                                    </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
                 </div>
             </div>
         </div>
-    </div>
 
-    <div class="col-lg-4">
-        <div class="card shadow-sm sticky-top" style="top: 20px;">
-            <div class="card-header bg-light">
-                <h5 class="mb-0"><i class="bi bi-calculator"></i> 订单汇总</h5>
-            </div>
-            <div class="card-body">
-                <div class="d-flex justify-content-between mb-2">
-                    <span class="text-muted">商品小计</span>
-                    <span>¥{{ "%.2f"|format(total) }}</span>
+        <div class="col-lg-4">
+            <div class="card shadow-sm sticky-top" style="top: 20px;">
+                <div class="card-header bg-light">
+                    <h5 class="mb-0"><i class="bi bi-calculator"></i> 订单汇总</h5>
                 </div>
-                <div class="d-flex justify-content-between mb-2">
-                    <span class="text-muted">配送费</span>
-                    <span class="text-success">免费</span>
+                <div class="card-body">
+                    <div class="d-flex justify-content-between mb-2">
+                        <span class="text-muted">商品小计</span>
+                        <span>¥{{ "%.2f"|format(total) }}</span>
+                    </div>
+                    <div class="d-flex justify-content-between mb-2">
+                        <span class="text-muted">配送费</span>
+                        <span class="text-success">免费</span>
+                    </div>
+                    <hr>
+                    <div class="d-flex justify-content-between mb-4">
+                        <span class="fw-bold">应付金额</span>
+                        <span class="text-danger fw-bold fs-4">¥{{ "%.2f"|format(total) }}</span>
+                    </div>
+                    
+                    <div class="d-grid">
+                        <button type="submit" class="btn btn-primary btn-lg" id="submitBtn">
+                            <i class="bi bi-check-circle"></i> 提交订单
+                        </button>
+                    </div>
+                    <p class="text-center text-muted small mt-3">
+                        <i class="bi bi-shield-check"></i> 安全支付
+                    </p>
                 </div>
-                <hr>
-                <div class="d-flex justify-content-between mb-4">
-                    <span class="fw-bold">应付金额</span>
-                    <span class="text-danger fw-bold fs-4">¥{{ "%.2f"|format(total) }}</span>
-                </div>
-                
-                <div class="d-grid">
-                    <button type="submit" class="btn btn-primary btn-lg">
-                        <i class="bi bi-check-circle"></i> 提交订单
-                    </button>
-                </div>
-                <p class="text-center text-muted small mt-3">
-                    <i class="bi bi-shield-check"></i> 安全支付
-                </p>
-                </form>
             </div>
         </div>
     </div>
-</div>
+</form>
+
+{% block scripts %}
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const form = document.querySelector('form');
+    form.addEventListener('submit', function(e) {
+        const submitBtn = document.getElementById('submitBtn');
+        submitBtn.innerHTML = '<i class="bi bi-hourglass-split"></i> 提交中...';
+        submitBtn.disabled = true;
+    });
+});
+</script>
+{% endblock %}
 {% endblock %}

@@ -11,36 +11,70 @@
             </div>
             <div class="card-body p-4">
                 <form method="POST" action="{{ url_for('register') }}">
+                    {{ form.hidden_tag() }}
+                    
                     <div class="mb-3">
                         <label for="username" class="form-label">
                             <i class="bi bi-person"></i> 用户名
                         </label>
-                        <input type="text" class="form-control" id="username" name="username" 
-                               placeholder="请输入用户名" required>
+                        {{ form.username(class="form-control" + (" is-invalid" if form.username.errors else ""), 
+                                        placeholder="2-20个字符，支持字母、数字、下划线和中文", 
+                                        id="username") }}
+                        <div class="form-text text-muted">
+                            <i class="bi bi-info-circle"></i> 支持字母、数字、下划线和中文
+                        </div>
+                        {% if form.username.errors %}
+                            <div class="form-text error">
+                                {% for error in form.username.errors %}
+                                    {{ error }}
+                                {% endfor %}
+                            </div>
+                        {% endif %}
                     </div>
+                    
                     <div class="mb-3">
                         <label for="password" class="form-label">
                             <i class="bi bi-lock"></i> 密码
                         </label>
-                        <input type="password" class="form-control" id="password" name="password" 
-                               placeholder="请输入密码" required>
+                        {{ form.password(class="form-control" + (" is-invalid" if form.password.errors else ""), 
+                                        placeholder="至少6个字符", id="password") }}
+                        <div class="form-text text-muted">
+                            <i class="bi bi-info-circle"></i> 建议使用字母、数字和符号组合
+                        </div>
+                        {% if form.password.errors %}
+                            <div class="form-text error">
+                                {% for error in form.password.errors %}
+                                    {{ error }}
+                                {% endfor %}
+                            </div>
+                        {% endif %}
                     </div>
+                    
                     <div class="mb-3">
                         <label for="confirm_password" class="form-label">
                             <i class="bi bi-lock-fill"></i> 确认密码
                         </label>
-                        <input type="password" class="form-control" id="confirm_password" name="confirm_password" 
-                               placeholder="请再次输入密码" required>
+                        {{ form.confirm_password(class="form-control" + (" is-invalid" if form.confirm_password.errors else ""), 
+                                                placeholder="请再次输入密码", id="confirm_password") }}
+                        {% if form.confirm_password.errors %}
+                            <div class="form-text error">
+                                {% for error in form.confirm_password.errors %}
+                                    {{ error }}
+                                {% endfor %}
+                            </div>
+                        {% endif %}
                     </div>
+                    
                     <div class="mb-3">
                         <label for="role" class="form-label">
                             <i class="bi bi-person-badge"></i> 角色类型
                         </label>
-                        <select class="form-select" id="role" name="role">
-                            <option value="user" selected>普通用户</option>
-                            <option value="merchant">商家</option>
-                        </select>
+                        {{ form.role(class="form-select", id="role") }}
+                        <div class="form-text text-muted">
+                            <i class="bi bi-info-circle"></i> 选择您要注册的账号类型
+                        </div>
                     </div>
+                    
                     <div class="d-grid">
                         <button type="submit" class="btn btn-primary btn-lg">
                             <i class="bi bi-person-plus"></i> 注册

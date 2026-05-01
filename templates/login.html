@@ -11,20 +11,38 @@
             </div>
             <div class="card-body p-4">
                 <form method="POST" action="{{ url_for('login') }}">
+                    {{ form.hidden_tag() }}
+                    
                     <div class="mb-3">
                         <label for="username" class="form-label">
                             <i class="bi bi-person"></i> 用户名
                         </label>
-                        <input type="text" class="form-control" id="username" name="username" 
-                               placeholder="请输入用户名" required>
+                        {{ form.username(class="form-control" + (" is-invalid" if form.username.errors else ""), 
+                                        placeholder="请输入用户名", id="username") }}
+                        {% if form.username.errors %}
+                            <div class="form-text error">
+                                {% for error in form.username.errors %}
+                                    {{ error }}
+                                {% endfor %}
+                            </div>
+                        {% endif %}
                     </div>
+                    
                     <div class="mb-3">
                         <label for="password" class="form-label">
                             <i class="bi bi-lock"></i> 密码
                         </label>
-                        <input type="password" class="form-control" id="password" name="password" 
-                               placeholder="请输入密码" required>
+                        {{ form.password(class="form-control" + (" is-invalid" if form.password.errors else ""), 
+                                        placeholder="请输入密码", id="password") }}
+                        {% if form.password.errors %}
+                            <div class="form-text error">
+                                {% for error in form.password.errors %}
+                                    {{ error }}
+                                {% endfor %}
+                            </div>
+                        {% endif %}
                     </div>
+                    
                     <div class="d-grid">
                         <button type="submit" class="btn btn-primary btn-lg">
                             <i class="bi bi-box-arrow-in-right"></i> 登录
