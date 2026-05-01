@@ -1,0 +1,55 @@
+{% extends "layout.html" %}
+
+{% block title %}首页 - 轻量外卖{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h2><i class="bi bi-grid"></i> 菜品列表</h2>
+    <a href="{{ url_for('view_cart') }}" class="btn btn-outline-primary">
+        <i class="bi bi-cart"></i> 购物车
+        {% if session.cart %}
+            <span class="badge bg-danger">{{ session.cart|length }}</span>
+        {% endif %}
+    </a>
+</div>
+
+{% if dishes %}
+    <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
+        {% for dish in dishes %}
+            <div class="col">
+                <div class="card h-100 shadow-sm">
+                    <div class="card-body">
+                        <div class="d-flex justify-content-between align-items-start mb-2">
+                            <h5 class="card-title mb-0">{{ dish.name }}</h5>
+                            <span class="badge bg-success">¥{{ "%.2f"|format(dish.price) }}</span>
+                        </div>
+                        <p class="card-text text-muted small mb-3">{{ dish.description }}</p>
+                        <div class="d-flex align-items-center justify-content-between">
+                            <small class="text-muted">
+                                <i class="bi bi-shop"></i> {{ dish.merchant.username }}
+                            </small>
+                            <form method="POST" action="{{ url_for('add_to_cart', dish_id=dish.id) }}" class="d-flex align-items-center">
+                                <div class="input-group input-group-sm me-2" style="width: 100px;">
+                                    <input type="number" name="quantity" value="1" min="1" 
+                                           class="form-control form-control-sm">
+                                </div>
+                                <button type="submit" class="btn btn-primary btn-sm">
+                                    <i class="bi bi-cart-plus"></i>
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        {% endfor %}
+    </div>
+{% else %}
+    <div class="card">
+        <div class="card-body text-center py-5">
+            <i class="bi bi-emoji-frown text-muted" style="font-size: 4rem;"></i>
+            <h5 class="card-title mt-3 text-muted">暂无可用菜品</h5>
+            <p class="text-muted mb-0">请稍后再来查看</p>
+        </div>
+    </div>
+{% endif %}
+{% endblock %}

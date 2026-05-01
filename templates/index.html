@@ -1,0 +1,94 @@
+{% extends "layout.html" %}
+
+{% block title %}首页 - 轻量外卖{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-lg-8">
+        <div class="card shadow-lg border-0">
+            <div class="card-body text-center py-5">
+                <h1 class="display-4 text-primary mb-4">
+                    <i class="bi bi-bicycle"></i> 轻量外卖
+                </h1>
+                <p class="lead text-muted mb-5">便捷的外卖订单管理系统</p>
+                
+                <div class="row g-4 mb-5">
+                    <div class="col-md-4">
+                        <div class="card h-100 border-primary">
+                            <div class="card-body text-center">
+                                <i class="bi bi-person-circle text-primary" style="font-size: 3rem;"></i>
+                                <h5 class="card-title mt-3">用户端</h5>
+                                <p class="card-text text-muted">浏览菜品、下单、查看订单</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="card h-100 border-success">
+                            <div class="card-body text-center">
+                                <i class="bi bi-shop text-success" style="font-size: 3rem;"></i>
+                                <h5 class="card-title mt-3">商家端</h5>
+                                <p class="card-text text-muted">菜品管理、订单处理</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="card h-100 border-warning">
+                            <div class="card-body text-center">
+                                <i class="bi bi-speedometer2 text-warning" style="font-size: 3rem;"></i>
+                                <h5 class="card-title mt-3">管理端</h5>
+                                <p class="card-text text-muted">数据统计、订单导出</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="d-grid gap-3 col-md-6 mx-auto">
+                    <a href="{{ url_for('login') }}" class="btn btn-primary btn-lg">
+                        <i class="bi bi-box-arrow-in-right"></i> 立即登录
+                    </a>
+                    <a href="{{ url_for('register') }}" class="btn btn-outline-primary btn-lg">
+                        <i class="bi bi-person-plus"></i> 注册账号
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <div class="card mt-4 border-0 shadow">
+            <div class="card-header bg-light">
+                <h5 class="mb-0"><i class="bi bi-info-circle"></i> 演示账号</h5>
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-md-4">
+                        <div class="card bg-light">
+                            <div class="card-body">
+                                <h6 class="card-title"><i class="bi bi-person-circle text-primary"></i> 管理员</h6>
+                                <p class="card-text mb-1">用户名: <code>admin</code></p>
+                                <p class="card-text">密码: <code>admin123</code></p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="card bg-light">
+                            <div class="card-body">
+                                <h6 class="card-title"><i class="bi bi-shop text-success"></i> 商家</h6>
+                                <p class="card-text mb-1">用户名: <code>merchant</code></p>
+                                <p class="card-text">密码: <code>123456</code></p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="card bg-light">
+                            <div class="card-body">
+                                <h6 class="card-title"><i class="bi bi-person text-secondary"></i> 普通用户</h6>
+                                <p class="card-text mb-1">用户名: <code>user</code></p>
+                                <p class="card-text">密码: <code>123456</code></p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

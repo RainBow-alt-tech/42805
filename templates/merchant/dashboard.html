@@ -1,0 +1,74 @@
+{% extends "layout.html" %}
+
+{% block title %}菜品管理 - 轻量外卖{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h2><i class="bi bi-grid"></i> 菜品管理</h2>
+    <a href="{{ url_for('add_dish') }}" class="btn btn-primary">
+        <i class="bi bi-plus-circle"></i> 添加菜品
+    </a>
+</div>
+
+{% if dishes %}
+    <div class="card shadow-sm">
+        <div class="card-body p-0">
+            <div class="table-responsive">
+                <table class="table table-hover mb-0">
+                    <thead class="table-light">
+                        <tr>
+                            <th>菜品名称</th>
+                            <th>价格</th>
+                            <th>描述</th>
+                            <th>状态</th>
+                            <th>创建时间</th>
+                            <th>操作</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for dish in dishes %}
+                            <tr>
+                                <td><strong>{{ dish.name }}</strong></td>
+                                <td class="text-success fw-bold">¥{{ "%.2f"|format(dish.price) }}</td>
+                                <td class="text-muted" style="max-width: 200px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">
+                                    {{ dish.description or '-' }}
+                                </td>
+                                <td>
+                                    {% if dish.is_available %}
+                                        <span class="badge bg-success">上架中</span>
+                                    {% else %}
+                                        <span class="badge bg-secondary">已下架</span>
+                                    {% endif %}
+                                </td>
+                                <td>{{ dish.created_at.strftime('%Y-%m-%d %H:%M') }}</td>
+                                <td>
+                                    <a href="{{ url_for('edit_dish', dish_id=dish.id) }}" 
+                                       class="btn btn-sm btn-outline-primary">
+                                        <i class="bi bi-pencil"></i> 编辑
+                                    </a>
+                                    <a href="{{ url_for('toggle_dish', dish_id=dish.id) }}" 
+                                       class="btn btn-sm {% if dish.is_available %}btn-outline-warning{% else %}btn-outline-success{% endif %}">
+                                        <i class="bi bi-power"></i> 
+                                        {% if dish.is_available %}下架{% else %}上架{% endif %}
+                                    </a>
+                                </td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+{% else %}
+    <div class="card">
+        <div class="card-body text-center py-5">
+            <i class="bi bi-emoji-frown text-muted" style="font-size: 4rem;"></i>
+            <h5 class="card-title mt-3 text-muted">暂无菜品</h5>
+            <p class="text-muted mb-3">快添加您的第一个菜品吧！</p>
+            <a href="{{ url_for('add_dish') }}" class="btn btn-primary">
+                <i class="bi bi-plus-circle"></i> 添加菜品
+            </a>
+        </div>
+    </div>
+{% endif %}
+{% endblock %}

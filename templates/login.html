@@ -1,0 +1,51 @@
+{% extends "layout.html" %}
+
+{% block title %}登录 - 轻量外卖{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-6 col-lg-4">
+        <div class="card shadow-lg border-0">
+            <div class="card-header bg-primary text-white text-center py-3">
+                <h4 class="mb-0"><i class="bi bi-box-arrow-in-right"></i> 用户登录</h4>
+            </div>
+            <div class="card-body p-4">
+                <form method="POST" action="{{ url_for('login') }}">
+                    <div class="mb-3">
+                        <label for="username" class="form-label">
+                            <i class="bi bi-person"></i> 用户名
+                        </label>
+                        <input type="text" class="form-control" id="username" name="username" 
+                               placeholder="请输入用户名" required>
+                    </div>
+                    <div class="mb-3">
+                        <label for="password" class="form-label">
+                            <i class="bi bi-lock"></i> 密码
+                        </label>
+                        <input type="password" class="form-control" id="password" name="password" 
+                               placeholder="请输入密码" required>
+                    </div>
+                    <div class="d-grid">
+                        <button type="submit" class="btn btn-primary btn-lg">
+                            <i class="bi bi-box-arrow-in-right"></i> 登录
+                        </button>
+                    </div>
+                </form>
+                <div class="text-center mt-3">
+                    <p class="text-muted mb-0">还没有账号？
+                        <a href="{{ url_for('register') }}">立即注册</a>
+                    </p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="card mt-4 border-0 shadow">
+            <div class="card-body text-center py-2">
+                <p class="text-muted mb-0">
+                    <i class="bi bi-info-circle"></i> 演示账号：admin/admin123, merchant/123456, user/123456
+                </p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
